@@ -181,7 +181,7 @@ async function extractRawText(file, ext) {
       window.pdfjsLib.__workerConfigured = true;
     }
     const buffer = await file.arrayBuffer();
-    const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+    const pdf = await window.pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
     let text = "";
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);

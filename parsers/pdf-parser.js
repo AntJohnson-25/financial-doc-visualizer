@@ -9,7 +9,7 @@ window.parsePdf = async function parsePdf(file) {
   }
 
   const buffer = await file.arrayBuffer();
-  const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+  const pdf = await window.pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
 
   const lines = [];
   for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
